@@ -22,12 +22,17 @@ function switchTab(tabId) {
 }
 
 // Period Filtering Logic (Skill 2: Harian, Mingguan, Bulanan)
+function getLocalDateString() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
+
 function filterTransactionsByPeriod(transactions, period, referenceDateStr) {
-    const refDate = referenceDateStr ? new Date(referenceDateStr) : new Date('2026-11-16');
+    const refDate = referenceDateStr ? new Date(referenceDateStr) : new Date(getLocalDateString());
     return transactions.filter(tx => {
         const txDate = new Date(tx.transaction_date);
         if (period === 'harian') {
-            return tx.transaction_date === (referenceDateStr || '2026-11-16');
+            return tx.transaction_date === (referenceDateStr || getLocalDateString());
         } else if (period === 'mingguan') {
             const diffTime = refDate - txDate;
             const diffDays = diffTime / (1000 * 60 * 60 * 24);
@@ -50,7 +55,7 @@ function setPeriodFilter(period) {
 // Render Summary, Charts, and Contextual Education Triggers
 function renderDashboard() {
     const allTx = DataService.getTransactions();
-    const refDate = document.getElementById('filter-date')?.value || '2026-11-16';
+    const refDate = document.getElementById('filter-date')?.value || getLocalDateString();
     const filteredTx = filterTransactionsByPeriod(allTx, currentPeriod, refDate);
 
     let totalIncome = 0;
@@ -202,7 +207,7 @@ function renderContextualRecommendations(income, expense, needs, wants, savings)
 // Skill 2: Transaction History & Multi-Period Report Table
 function renderTransactionsTable() {
     const allTx = DataService.getTransactions();
-    const refDate = document.getElementById('filter-date')?.value || '2026-11-16';
+    const refDate = document.getElementById('filter-date')?.value || getLocalDateString();
     const searchKeyword = (document.getElementById('search-tx')?.value || '').toLowerCase();
     const filterType = document.getElementById('filter-type')?.value || 'all';
 
@@ -257,7 +262,7 @@ function renderTransactionsTable() {
     `).join('');
 }
 
-function handleTransactionSubmit(e) {
+async function handleTransactionSubmit(e) {
     e.preventDefault();
     const id = document.getElementById('tx-id').value;
     const transaction_date = document.getElementById('tx-date').value;
@@ -268,9 +273,11 @@ function handleTransactionSubmit(e) {
 
     if (!title || amount <= 0) return;
 
-    DataService.saveTransaction({ id: id ? Number(id) : null, transaction_date, title, type, category_rule, amount });
-    resetTransactionForm();
-    renderAll();
+    try {
+        await DataService.saveTransaction({ id: id ? Number(id) : null, transaction_date, title, type, category_rule, amount });
+        resetTransactionForm();
+        renderAll();
+    } catch (error) { alert(error.message); }
 }
 
 function editTransaction(id) {
@@ -288,7 +295,7 @@ function editTransaction(id) {
 
 function resetTransactionForm() {
     document.getElementById('tx-id').value = '';
-    document.getElementById('tx-date').value = '2026-11-16';
+    document.getElementById('tx-date').value = getLocalDateString();
     document.getElementById('tx-title').value = '';
     document.getElementById('tx-type').value = 'expense';
     document.getElementById('tx-category').value = 'needs';
@@ -296,9 +303,10 @@ function resetTransactionForm() {
     document.getElementById('tx-submit-btn').textContent = '+ Simpan Transaksi';
 }
 
-function removeTransaction(id) {
-    DataService.deleteTransaction(id);
-    renderAll();
+async function removeTransaction(id) {
+    if (!confirm('Hapus transaksi ini?')) return;
+    try { await DataService.deleteTransaction(id); renderAll(); }
+    catch (error) { alert(error.message); }
 }
 
 // Skill 2: Dynamic Saving Goals Calculator & Auto-Recalculate
@@ -319,7 +327,7 @@ function calculateLiveGoalPreview() {
     document.getElementById('goal-preview-daily').textContent = `${formatRupiah(dailySaving)} / hari`;
 }
 
-function handleGoalSubmit(e) {
+async function handleGoalSubmit(e) {
     e.preventDefault();
     const item_name = document.getElementById('goal-name').value.trim();
     const target_amount = Number(document.getElementById('goal-target').value);
@@ -333,23 +341,19 @@ function handleGoalSubmit(e) {
     if (unit === 'minggu') total_days = duration * 7;
     if (unit === 'bulan') total_days = duration * 30;
 
-    DataService.saveGoal({
-        item_name,
-        target_amount,
-        current_amount,
-        total_days,
-        remaining_days: total_days,
-        missed_days: 0,
-        unit_label: `${duration} ${unit.charAt(0).toUpperCase() + unit.slice(1)} (${total_days} Hari)`,
-        status: current_amount >= target_amount ? 'completed' : 'active'
-    });
-
-    document.getElementById('goal-form').reset();
-    calculateLiveGoalPreview();
-    renderAll();
+    try {
+        await DataService.saveGoal({
+            item_name, target_amount, current_amount, total_days, remaining_days: total_days, missed_days: 0,
+            unit_label: `${duration} ${unit.charAt(0).toUpperCase() + unit.slice(1)} (${total_days} Hari)`,
+            status: current_amount >= target_amount ? 'completed' : 'active'
+        });
+        document.getElementById('goal-form').reset();
+        calculateLiveGoalPreview();
+        renderAll();
+    } catch (error) { alert(error.message); }
 }
 
-function depositToGoal(id) {
+async function depositToGoal(id) {
     const goals = DataService.getGoals();
     const g = goals.find(item => item.id === Number(id));
     if (!g) return;
@@ -362,39 +366,21 @@ function depositToGoal(id) {
     const amount = Number(input);
     if (isNaN(amount) || amount <= 0) return;
 
-    DataService.updateGoal(id, (goal) => {
-        goal.current_amount = Math.min(goal.target_amount, goal.current_amount + amount);
-        goal.remaining_days = Math.max(0, goal.remaining_days - 1);
-        if (goal.current_amount >= goal.target_amount) goal.status = 'completed';
-        return goal;
-    });
-
-    // Catat otomatis ke riwayat transaksi sebagai alokasi tabungan
-    DataService.saveTransaction({
-        transaction_date: '2026-11-16',
-        title: `Setoran Tabungan: ${g.item_name}`,
-        type: 'expense',
-        category_rule: 'savings',
-        amount: amount
-    });
-
-    renderAll();
+    try {
+        await DataService.depositToGoal(id, amount);
+        renderAll();
+    } catch (error) { alert(error.message); }
 }
 
-function simulateMissedDay(id) {
-    DataService.updateGoal(id, (goal) => {
-        if (goal.remaining_days > 1) {
-            goal.remaining_days -= 1;
-            goal.missed_days = (goal.missed_days || 0) + 1;
-        }
-        return goal;
-    });
-    renderAll();
+async function simulateMissedDay(id) {
+    try { await DataService.simulateMissedDay(id); renderAll(); }
+    catch (error) { alert(error.message); }
 }
 
-function removeGoal(id) {
-    DataService.deleteGoal(id);
-    renderAll();
+async function removeGoal(id) {
+    if (!confirm('Hapus target tabungan ini beserta catatan setoran terkait?')) return;
+    try { await DataService.deleteGoal(id); renderAll(); }
+    catch (error) { alert(error.message); }
 }
 
 function renderGoals() {
@@ -497,7 +483,27 @@ function updateInteractiveSimulator() {
     }
 }
 
-function chooseCaseStudy(option) {
+async function saveInteractiveSimulator() {
+    if (!DataService.getCurrentUser()) {
+        alert('Silakan masuk ke akun terlebih dahulu untuk menyimpan simulasi.');
+        openAuthModal();
+        return;
+    }
+    const pemasukan = Number(document.getElementById('sim-income').value);
+    const pctNeeds = Number(document.getElementById('sim-slider-needs').value);
+    const pctWants = Number(document.getElementById('sim-slider-wants').value);
+    const pctSavings = 100 - pctNeeds - pctWants;
+    if (!Number.isFinite(pemasukan) || pemasukan <= 0 || pctSavings < 0) {
+        alert('Periksa pemasukan dan pembagian persentase. Total kebutuhan dan keinginan tidak boleh melebihi 100%.');
+        return;
+    }
+    try {
+        await DataService.saveBudgetSimulation({ pemasukan, pct_needs: pctNeeds, pct_wants: pctWants, pct_savings: pctSavings });
+        alert('Simulasi berhasil disimpan ke akun Anda.');
+    } catch (error) { alert(error.message); }
+}
+
+async function chooseCaseStudy(option) {
     const box = document.getElementById('case-study-result');
     box.classList.remove('hidden');
     if (option === 'A') {
@@ -513,7 +519,13 @@ function chooseCaseStudy(option) {
             Keputusan tepat! Anda menerapkan prinsip <em>Delayed Gratification</em> (menunda kesenangan sesaat). Saldo tetap aman untuk kebutuhan kuliah/kerja, dan jika sepatu tersebut memang benar-benar dibutuhkan, Anda bisa membelinya bulan depan lewat Kalkulator Target Barang tanpa mengganggu arus kas.
         `;
     }
+    if (DataService.getCurrentUser()) {
+        try { await DataService.saveCaseResponse(1, option === 'A' ? 1 : 2); }
+        catch (error) { console.error('Respons studi kasus belum tersimpan:', error); }
+    }
 }
+
+let lastSavedQuizSignature = '';
 
 const QUIZ_QUESTIONS = [
     {
@@ -572,22 +584,33 @@ function checkSingleQuizAnswer(qIdx, selectedIdx) {
     calculateTotalQuizScore();
 }
 
-function calculateTotalQuizScore() {
+async function calculateTotalQuizScore() {
     let correctCount = 0;
+    const answers = [];
+    let allAnswered = true;
     QUIZ_QUESTIONS.forEach((item, qIdx) => {
         const checked = document.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
-        if (checked && Number(checked.value) === item.correct) {
-            correctCount++;
-        }
+        if (!checked) { allAnswered = false; return; }
+        const selected = Number(checked.value);
+        if (selected === item.correct) correctCount++;
+        // ID opsi mengikuti seed quiz_options: tiga opsi berurutan untuk tiap soal.
+        answers.push({ question_id: qIdx + 1, option_id: (qIdx * 3) + selected + 1 });
     });
     const score = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
-    DataService.saveQuizScore(score);
     document.getElementById('quiz-score-badge').textContent = `Skor Kuis: ${score}/100`;
-}
-
-function resetAllSampleData() {
-    DataService.resetSampleData();
-    renderAll();
+    if (!allAnswered || !DataService.getCurrentUser()) return;
+    const signature = answers.map(answer => `${answer.question_id}:${answer.option_id}`).join('|');
+    if (signature === lastSavedQuizSignature) return;
+    try {
+        await DataService.saveQuizAttempt({
+            jumlah_soal: QUIZ_QUESTIONS.length, jumlah_benar: correctCount,
+            skor: score, answers, module_id: 1
+        });
+        lastSavedQuizSignature = signature;
+    } catch (error) {
+        console.error('Gagal menyimpan hasil kuis:', error);
+        alert(`Hasil kuis belum tersimpan: ${error.message}`);
+    }
 }
 
 
@@ -602,7 +625,7 @@ function renderUserProfileHeader() {
     if (user) {
         nameEl.textContent = user.nama;
         emailEl.textContent = user.email;
-        roleEl.textContent = user.role || 'user';
+        roleEl.textContent = 'USER';
     } else {
         nameEl.textContent = 'Tamu (Belum Login)';
         emailEl.textContent = 'Klik Akun untuk Masuk';
@@ -659,6 +682,7 @@ async function submitModalLogin(e) {
         alertBox.className = 'mb-3 p-3 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
         alertBox.textContent = `Selamat datang kembali, ${res.user.nama}!`;
         renderUserProfileHeader();
+        renderAll();
         setTimeout(() => closeAuthModal(), 600);
     } else {
         alertBox.className = 'mb-3 p-3 rounded-xl text-xs font-semibold bg-red-50 text-red-700 border border-red-200';
@@ -671,16 +695,15 @@ async function submitModalRegister(e) {
     const nama = document.getElementById('modal-reg-nama').value;
     const email = document.getElementById('modal-reg-email').value;
     const password = document.getElementById('modal-reg-password').value;
-    const role = document.getElementById('modal-reg-role').value;
-
-    const res = await DataService.register({ nama, email, password, role });
+    const res = await DataService.register({ nama, email, password });
     const alertBox = document.getElementById('modal-auth-alert');
     alertBox.classList.remove('hidden');
 
     if (res.success) {
         alertBox.className = 'mb-3 p-3 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
-        alertBox.textContent = `Akun ${res.user.nama} (${res.user.role}) berhasil dibuat & aktif!`;
+        alertBox.textContent = `Akun ${res.user.nama} berhasil dibuat & aktif!`;
         renderUserProfileHeader();
+        renderAll();
         setTimeout(() => closeAuthModal(), 700);
     } else {
         alertBox.className = 'mb-3 p-3 rounded-xl text-xs font-semibold bg-red-50 text-red-700 border border-red-200';
@@ -701,8 +724,13 @@ function renderAll() {
     renderGoals();
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    DataService.init();
+document.addEventListener('DOMContentLoaded', async () => {
+    try { await DataService.init(); }
+    catch (error) { console.error('Gagal memuat data:', error); }
+    const dateFilter = document.getElementById('filter-date');
+    if (dateFilter) dateFilter.value = getLocalDateString();
+    const txDate = document.getElementById('tx-date');
+    if (txDate) txDate.value = getLocalDateString();
     renderQuiz();
     updateInteractiveSimulator();
     calculateLiveGoalPreview();

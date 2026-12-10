@@ -1,21 +1,18 @@
-PANDUAN PENGGUNAAN SKILL DI ANTIGRAVITY IDE (PROYEK FINANCIAL MANAGEMENT - XAMPP)
-=================================================================================
+PANDUAN MENJALANKAN FINANCIAL MANAGEMENT (XAMPP)
+================================================
 
-Di dalam paket ZIP ini terdapat 2 folder yang berisi 4 skill terpisah:
+1. Salin folder Financial-Management ke C:\xampp\htdocs\financial-management.
+2. Jalankan Apache dan MySQL dari XAMPP Control Panel.
+3. Buka http://localhost/phpmyadmin/.
+4. Untuk instalasi DATABASE BARU, impor database.sql. PERHATIAN: file ini berisi DROP TABLE dan akan menghapus tabel lama jika diimpor ulang.
+5. Untuk database LAMA yang sudah berisi data, jangan impor database.sql. Jalankan database-migration-no-admin.sql satu kali pada database db_financial_management. Migrasi ini tidak menghapus tabel/data.
+6. Periksa api/koneksi.php. Konfigurasi default adalah host localhost, database db_financial_management, user root, password kosong. Sesuaikan jika konfigurasi XAMPP berbeda.
+7. Buka http://localhost/financial-management/login.html. Buat akun baru atau gunakan akun seed instalasi baru: mahasiswa@financial.local / Mahasiswa2026!
+8. Setelah login, data transaksi dan target dibaca/ditulis melalui API PHP dan MySQL. Tidak ada fallback penyimpanan transaksi/target ke LocalStorage.
 
-1. Folder `.agent/skills/` (Cara Otomatis - Paling Direkomendasikan)
-   - Salin folder `.agent` ke dalam folder utama proyek Anda di XAMPP, misalnya:
-     `C:\xampp\htdocs\financial-management\.agent\skills\`
-   - Antigravity IDE akan otomatis membaca keempat folder skill di dalamnya:
-     * 01-ui-ux-dashboard/SKILL.md
-     * 02-logika-finansial-kalkulator/SKILL.md
-     * 03-edukasi-interaktif-edtech/SKILL.md
-     * 04-backend-database-xampp/SKILL.md
-
-2. Folder `skills-terpisah/` (Cara Panggil Manual / Copy-Paste)
-   - Berisi 4 file Markdown (.md) yang bisa Anda buka satu per satu:
-     * 01-skill-ui-ux-dashboard.md
-     * 02-skill-logika-finansial-kalkulator.md
-     * 03-skill-edukasi-interaktif.md
-     * 04-skill-backend-xampp.md
-   - Anda bisa meletakkan folder `skills-terpisah` di proyek Anda lalu memanggilnya di chat Antigravity menggunakan simbol `@` (contoh: `@01-skill-ui-ux-dashboard.md`), atau menyalin isinya ke menu Custom Rules/Skills di Antigravity IDE.
+CATATAN PENTING
+- Registrasi menetapkan role user secara otomatis; tidak ada opsi administrator.
+- Login demo lama telah dihapus. Akun seed hanya tersedia pada instalasi baru database.sql.
+- Jangan membuka index.html dengan file://. Gunakan Apache melalui localhost agar PHP session/API berjalan.
+- Sebelum migrasi database lama, ekspor/cadangkan database melalui phpMyAdmin.
+- database.sql adalah skrip instalasi awal yang destruktif saat diimpor ulang; gunakan file migration untuk database yang sudah berjalan.

@@ -1,7 +1,9 @@
 -- ============================================================================
 -- DATABASE DDL & SEED DATA: FINANCIAL MANAGEMENT WEB (XAMPP MySQL / MariaDB)
 -- Disusun persis mengikuti 16 Tabel pada ERD Resmi
--- Cara Pakai: Buka http://localhost/phpmyadmin -> Import file database.sql ini
+-- PERINGATAN: File ini menghapus dan membuat ulang tabel (DROP TABLE). Jangan impor ulang pada database berisi data penting.
+-- Untuk database yang sudah berjalan, gunakan database-migration-no-admin.sql.
+-- Cara Pakai instalasi baru: Buka http://localhost/phpmyadmin -> Import file database.sql ini
 -- ============================================================================
 
 CREATE DATABASE IF NOT EXISTS `db_financial_management`
@@ -19,7 +21,7 @@ CREATE TABLE `users` (
   `nama` VARCHAR(100) NOT NULL,
   `email` VARCHAR(150) NOT NULL UNIQUE,
   `password_hash` VARCHAR(255) NOT NULL,
-  `role` ENUM('user', 'admin') NOT NULL DEFAULT 'user'
+  `role` ENUM('user') NOT NULL DEFAULT 'user'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- 2. Tabel TRANSACTIONS
@@ -209,7 +211,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- ============================================================================
 
 INSERT INTO `users` (`user_id`, `nama`, `email`, `password_hash`, `role`) VALUES
-(1, 'Mahasiswa PTK 2025', 'mahasiswa@financial.local', '$2y$10$abcdefghijklmnopqrstuv', 'user');
+(1, 'Mahasiswa PTK 2025', 'mahasiswa@financial.local', '$2y$12$7YO75DFt2dYJiD8AXHp5d.15Kmr2sQCjEpNT2J5wQcXNwnqnN4nXe', 'user');
 
 INSERT INTO `transactions` (`transaction_id`, `user_id`, `tanggal`, `judul`, `jenis`, `kategori_503020`, `nominal`, `catatan`) VALUES
 (1, 1, '2026-11-10', 'Uang Saku / Gaji Bulanan', 'pemasukan', NULL, 3500000.00, 'Pemasukan rutin awal bulan'),

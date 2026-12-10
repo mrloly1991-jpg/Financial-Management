@@ -26,7 +26,7 @@ Menangani arsitektur penyimpanan data permanen pada lingkungan server lokal **XA
    - `nama` (VARCHAR 100)
    - `email` (VARCHAR 150, UK)
    - `password_hash` (VARCHAR 255)
-   - `role` (ENUM: `'user'`, `'admin'`)
+   - `role` (ENUM: `'user'`); seluruh akun aplikasi memiliki hak akses pengguna biasa
 2. **`transactions`**:
    - `transaction_id` (BIGINT, AUTO_INCREMENT, PK)
    - `user_id` (INT, FK -> `users.user_id`)

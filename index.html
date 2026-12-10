@@ -1,56 +1,120 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Financial Management - Pengelolaan & Edukasi Keuangan Interaktif</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body class="min-h-screen flex flex-col">
     <!-- Top Header -->
-    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center font-black text-lg shadow">
+    <header class="bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-sm sticky top-0 z-30">
+        <div
+            class="max-w-7xl mx-auto px-4 lg:px-6 py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+            <!-- Brand -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div
+                    class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center font-extrabold text-sm text-white shadow-sm shadow-emerald-500/30 ring-1 ring-emerald-300/30 shrink-0">
                     FM
                 </div>
                 <div>
-                    <h1 class="font-bold text-lg leading-tight">Financial Management</h1>
-                    <p class="text-xs text-slate-400">Pengelolaan Arus Kas, Target Barang & Edukasi Finansial Interaktif</p>
+                    <h1
+                        class="font-bold text-sm xl:text-base tracking-tight leading-tight text-white whitespace-nowrap">
+                        Financial Management</h1>
+                    <p class="text-[11px] text-slate-400 leading-tight whitespace-nowrap">Personal Finance &amp;
+                        Financial Education</p>
                 </div>
             </div>
 
             <!-- Navigation Tabs -->
-            <nav class="flex flex-wrap items-center gap-1.5 bg-slate-800 p-1.5 rounded-xl">
-                <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn active px-3.5 py-2 rounded-lg text-xs md:text-sm transition">
-                    📊 Dashboard Visual
+            <nav aria-label="Navigasi Utama"
+                class="flex flex-nowrap items-center gap-1 bg-slate-800/90 border border-slate-700/80 p-1 rounded-xl w-full lg:w-auto max-w-full overflow-x-auto shrink-0 fm-nav-scrollbar">
+                <button data-tab="dashboard" onclick="switchTab('dashboard')"
+                    class="tab-btn active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <rect width="7" height="9" x="3" y="3" rx="1" />
+                        <rect width="7" height="5" x="14" y="3" rx="1" />
+                        <rect width="7" height="9" x="14" y="12" rx="1" />
+                        <rect width="7" height="5" x="3" y="16" rx="1" />
+                    </svg>
+                    <span>Dashboard</span>
                 </button>
-                <button data-tab="laporan" onclick="switchTab('laporan')" class="tab-btn px-3.5 py-2 rounded-lg text-xs md:text-sm text-slate-300 hover:text-white transition">
-                    📝 Riwayat & Laporan
+                <button data-tab="laporan" onclick="switchTab('laporan')"
+                    class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                        <path d="M10 9H8" />
+                        <path d="M16 13H8" />
+                        <path d="M16 17H8" />
+                    </svg>
+                    <span>Riwayat &amp; Laporan</span>
                 </button>
-                <button data-tab="target" onclick="switchTab('target')" class="tab-btn px-3.5 py-2 rounded-lg text-xs md:text-sm text-slate-300 hover:text-white transition">
-                    🎯 Kalkulator Target Barang
+                <button data-tab="target" onclick="switchTab('target')"
+                    class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="6" />
+                        <circle cx="12" cy="12" r="2" />
+                    </svg>
+                    <span>Target Barang</span>
                 </button>
-                <button data-tab="edukasi" onclick="switchTab('edukasi')" class="tab-btn px-3.5 py-2 rounded-lg text-xs md:text-sm text-slate-300 hover:text-white transition">
-                    🎓 Edukasi Interaktif
+                <button data-tab="edukasi" onclick="switchTab('edukasi')"
+                    class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path
+                            d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+                        <path d="M22 10v6" />
+                        <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+                    </svg>
+                    <span>Edukasi</span>
                 </button>
             </nav>
+
             <!-- Profil Pengguna & Tombol Login/Logout (Tabel `users` ERD) -->
-            <div class="flex items-center gap-3 bg-slate-800/90 px-3.5 py-2 rounded-xl border border-slate-700">
-                <div class="text-right">
-                    <div class="flex items-center justify-end gap-1.5">
-                        <span id="nav-user-name" class="text-xs font-bold text-white">Mahasiswa PTK 2025</span>
-                        <span id="nav-user-role" class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">user</span>
-                    </div>
-                    <p id="nav-user-email" class="text-[11px] text-slate-400">mahasiswa@financial.local</p>
+            <div
+                class="flex items-center gap-2.5 bg-slate-800/80 px-2.5 py-1.5 rounded-xl border border-slate-700/80 w-full lg:w-auto max-w-full shrink-0">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center shrink-0"
+                    aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
                 </div>
-                <div class="flex items-center gap-1.5 border-l border-slate-700 pl-3">
-                    <button onclick="openAuthModal()" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-semibold px-2.5 py-1.5 rounded-lg transition" title="Buka Form Login / Register">
+                <div class="min-w-0 max-w-[165px]">
+                    <div class="flex items-center gap-1.5">
+                        <span id="nav-user-name" class="text-xs font-semibold text-white truncate">Mahasiswa PTK
+                            2025</span>
+                        <span id="nav-user-role"
+                            class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">user</span>
+                    </div>
+                    <p id="nav-user-email" class="text-[11px] text-slate-400 truncate leading-tight">
+                        Belum masuk</p>
+                </div>
+                <div class="flex items-center gap-1.5 border-l border-slate-700/80 pl-2.5 shrink-0">
+                    <button onclick="openAuthModal()"
+                        class="text-xs bg-slate-700/90 hover:bg-blue-600 text-slate-100 hover:text-white font-medium px-2.5 py-1.5 rounded-lg transition whitespace-nowrap"
+                        title="Buka Form Login / Register">
                         Akun
                     </button>
-                    <a href="login.html" onclick="handleLogoutClick(event)" class="text-xs bg-red-500/20 hover:bg-red-600 text-red-200 hover:text-white font-semibold px-2.5 py-1.5 rounded-lg transition">
+                    <a href="login.html" onclick="handleLogoutClick(event)"
+                        class="text-xs bg-red-500/15 hover:bg-red-600 text-red-200 hover:text-white border border-red-500/20 hover:border-red-600 font-medium px-2.5 py-1.5 rounded-lg transition whitespace-nowrap">
                         Keluar
                     </a>
                 </div>
@@ -60,27 +124,34 @@
 
     <!-- Global Period Filter Bar -->
     <div class="bg-white border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Filter Periode Laporan:</span>
-                <button data-period="harian" onclick="setPeriodFilter('harian')" class="period-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                    Harian
-                </button>
-                <button data-period="mingguan" onclick="setPeriodFilter('mingguan')" class="period-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                    Mingguan (7 Hari)
-                </button>
-                <button data-period="bulanan" onclick="setPeriodFilter('bulanan')" class="period-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                    Bulanan
-                </button>
-                <input type="date" id="filter-date" value="2026-11-16" onchange="renderAll()" class="ml-2 text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Filter Periode
+                    Laporan:</span>
+                <div
+                    class="period-filter-group inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+                    <button data-period="harian" onclick="setPeriodFilter('harian')"
+                        class="period-btn px-3 py-1.5 rounded-lg text-xs font-semibold">
+                        Harian
+                    </button>
+                    <button data-period="mingguan" onclick="setPeriodFilter('mingguan')"
+                        class="period-btn px-3 py-1.5 rounded-lg text-xs font-semibold">
+                        Mingguan (7 Hari)
+                    </button>
+                    <button data-period="bulanan" onclick="setPeriodFilter('bulanan')"
+                        class="period-btn active px-3 py-1.5 rounded-lg text-xs font-semibold">
+                        Bulanan
+                    </button>
+                </div>
+                <input type="date" id="filter-date" onchange="renderAll()"
+                    class="text-xs font-medium bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-slate-700 shadow-sm">
             </div>
-            <div class="flex items-center gap-2">
-                <button onclick="switchTab('laporan')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+            <div class="flex items-center gap-3">
+                <button onclick="switchTab('laporan')"
+                    class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-sm shadow-emerald-600/20 transition whitespace-nowrap">
                     + Catat Pemasukan / Pengeluaran
                 </button>
-                <button onclick="resetAllSampleData()" class="text-xs text-slate-500 hover:text-slate-800 underline">
-                    Reset Data Contoh
-                </button>
+
             </div>
         </div>
     </div>
@@ -123,7 +194,8 @@
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <h3 class="font-bold text-slate-800">Diagram Arus Kas (Pemasukan vs Pengeluaran)</h3>
-                            <p class="text-xs text-slate-500">Berubah otomatis mengikuti filter Harian, Mingguan, atau Bulanan</p>
+                            <p class="text-xs text-slate-500">Berubah otomatis mengikuti filter Harian, Mingguan, atau
+                                Bulanan</p>
                         </div>
                     </div>
                     <canvas id="cashflowChart" height="220"></canvas>
@@ -132,15 +204,19 @@
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                     <div class="mb-4">
                         <h3 class="font-bold text-slate-800">Diagram Alokasi Metode 50/30/20</h3>
-                        <p class="text-xs text-slate-500">Perbandingan proporsi pengeluaran aktual terhadap aturan ideal 50/30/20</p>
+                        <p class="text-xs text-slate-500">Perbandingan proporsi pengeluaran aktual terhadap aturan ideal
+                            50/30/20</p>
                     </div>
                     <div class="max-w-xs mx-auto">
                         <canvas id="ruleChart" height="200"></canvas>
                     </div>
                     <div class="grid grid-cols-3 gap-2 mt-4 text-center text-xs">
-                        <div class="p-2 rounded-lg bg-blue-50 text-blue-800 font-semibold" id="badge-needs">50% Ideal</div>
-                        <div class="p-2 rounded-lg bg-amber-50 text-amber-800 font-semibold" id="badge-wants">30% Ideal</div>
-                        <div class="p-2 rounded-lg bg-emerald-50 text-emerald-800 font-semibold" id="badge-savings">20% Ideal</div>
+                        <div class="p-2 rounded-lg bg-blue-50 text-blue-800 font-semibold" id="badge-needs">50% Ideal
+                        </div>
+                        <div class="p-2 rounded-lg bg-amber-50 text-amber-800 font-semibold" id="badge-wants">30% Ideal
+                        </div>
+                        <div class="p-2 rounded-lg bg-emerald-50 text-emerald-800 font-semibold" id="badge-savings">20%
+                            Ideal</div>
                     </div>
                 </div>
             </div>
@@ -152,29 +228,36 @@
                 <!-- Form Input Transaksi -->
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 h-fit">
                     <h3 class="font-bold text-slate-800 text-lg mb-1">Catat Transaksi Keuangan</h3>
-                    <p class="text-xs text-slate-500 mb-4">Masukkan uang masuk atau uang keluar beserta kategori 50/30/20-nya.</p>
+                    <p class="text-xs text-slate-500 mb-4">Masukkan uang masuk atau uang keluar beserta kategori
+                        50/30/20-nya.</p>
 
                     <form id="tx-form" onsubmit="handleTransactionSubmit(event)" class="space-y-3.5">
                         <input type="hidden" id="tx-id">
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Transaksi</label>
-                            <input type="date" id="tx-date" value="2026-11-16" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                            <input type="date" id="tx-date" required
+                                class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan / Nama Transaksi</label>
-                            <input type="text" id="tx-title" placeholder="Contoh: Beli Buku / Uang Saku" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan / Nama
+                                Transaksi</label>
+                            <input type="text" id="tx-title" placeholder="Contoh: Beli Buku / Uang Saku" required
+                                class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Arus Kas</label>
-                                <select id="tx-type" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                                <select id="tx-type"
+                                    class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                                     <option value="income">Pemasukan (+)</option>
                                     <option value="expense" selected>Pengeluaran (-)</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Pos Metode 50/30/20</label>
-                                <select id="tx-category" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Pos Metode
+                                    50/30/20</label>
+                                <select id="tx-category"
+                                    class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                                     <option value="needs">Kebutuhan (50%)</option>
                                     <option value="wants">Keinginan (30%)</option>
                                     <option value="savings">Tabungan (20%)</option>
@@ -183,13 +266,16 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Nominal Uang (Rp)</label>
-                            <input type="number" id="tx-amount" min="1" placeholder="Contoh: 150000" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                            <input type="number" id="tx-amount" min="1" placeholder="Contoh: 150000" required
+                                class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                         </div>
                         <div class="flex gap-2 pt-2">
-                            <button type="submit" id="tx-submit-btn" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+                            <button type="submit" id="tx-submit-btn"
+                                class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition">
                                 + Simpan Transaksi
                             </button>
-                            <button type="button" onclick="resetTransactionForm()" class="px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-semibold">
+                            <button type="button" onclick="resetTransactionForm()"
+                                class="px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-semibold">
                                 Batal
                             </button>
                         </div>
@@ -201,11 +287,15 @@
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h3 class="font-bold text-slate-800 text-lg">Laporan & Riwayat Transaksi</h3>
-                            <p class="text-xs text-slate-500">Menampilkan rincian uang masuk dan keluar sesuai periode aktif</p>
+                            <p class="text-xs text-slate-500">Menampilkan rincian uang masuk dan keluar sesuai periode
+                                aktif</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <input type="text" id="search-tx" oninput="renderTransactionsTable()" placeholder="Cari riwayat..." class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs">
-                            <select id="filter-type" onchange="renderTransactionsTable()" class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs">
+                            <input type="text" id="search-tx" oninput="renderTransactionsTable()"
+                                placeholder="Cari riwayat..."
+                                class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs">
+                            <select id="filter-type" onchange="renderTransactionsTable()"
+                                class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs">
                                 <option value="all">Semua Jenis</option>
                                 <option value="income">Hanya Pemasukan</option>
                                 <option value="expense">Hanya Pengeluaran</option>
@@ -214,7 +304,8 @@
                     </div>
 
                     <!-- Ringkasan Laporan Periode -->
-                    <div class="grid grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center">
+                    <div
+                        class="grid grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center">
                         <div>
                             <span class="text-xs text-slate-500 block">Total Masuk</span>
                             <strong id="report-summary-in" class="text-sm md:text-base text-emerald-600">Rp 0</strong>
@@ -252,26 +343,36 @@
         <section id="tab-target" class="tab-section hidden space-y-6">
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                 <h3 class="font-bold text-slate-800 text-lg">Kalkulator Estimasi Target Barang & Tabungan Harian</h3>
-                <p class="text-xs text-slate-500 mb-4">Hitung berapa hari tenggat waktu dan berapa nominal uang yang wajib disisihkan setiap hari untuk membeli barang impian Anda.</p>
+                <p class="text-xs text-slate-500 mb-4">Hitung berapa hari tenggat waktu dan berapa nominal uang yang
+                    wajib disisihkan setiap hari untuk membeli barang impian Anda.</p>
 
-                <form id="goal-form" onsubmit="handleGoalSubmit(event)" class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+                <form id="goal-form" onsubmit="handleGoalSubmit(event)"
+                    class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Barang / Tujuan</label>
-                        <input type="text" id="goal-name" placeholder="Contoh: Smartphone / Sepatu" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                        <input type="text" id="goal-name" placeholder="Contoh: Smartphone / Sepatu" required
+                            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Harga Barang (Rp)</label>
-                        <input type="number" id="goal-target" min="1000" value="3000000" oninput="calculateLiveGoalPreview()" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                        <input type="number" id="goal-target" min="1000" value="3000000"
+                            oninput="calculateLiveGoalPreview()" required
+                            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Tabungan Saat Ini (Rp)</label>
-                        <input type="number" id="goal-current" min="0" value="500000" oninput="calculateLiveGoalPreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                        <input type="number" id="goal-current" min="0" value="500000"
+                            oninput="calculateLiveGoalPreview()"
+                            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Tenggat Waktu Target</label>
                         <div class="flex gap-1.5">
-                            <input type="number" id="goal-duration" min="1" value="2" oninput="calculateLiveGoalPreview()" required class="w-20 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                            <select id="goal-unit" onchange="calculateLiveGoalPreview()" class="flex-1 border border-slate-300 rounded-xl px-2.5 py-2 text-sm">
+                            <input type="number" id="goal-duration" min="1" value="2"
+                                oninput="calculateLiveGoalPreview()" required
+                                class="w-20 border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                            <select id="goal-unit" onchange="calculateLiveGoalPreview()"
+                                class="flex-1 border border-slate-300 rounded-xl px-2.5 py-2 text-sm">
                                 <option value="hari">Hari</option>
                                 <option value="minggu">Minggu</option>
                                 <option value="bulan" selected>Bulan</option>
@@ -279,16 +380,19 @@
                         </div>
                     </div>
                     <div>
-                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                        <button type="submit"
+                            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
                             + Tambah Target Barang
                         </button>
                     </div>
                 </form>
 
                 <!-- Hasil Estimasi Instan -->
-                <div class="mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-4">
+                <div
+                    class="mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-4">
                     <div class="text-xs md:text-sm text-emerald-950">
-                        <span class="font-semibold">Hasil Kalkulasi Estimasi:</span> Untuk mencapai target dalam <strong id="goal-preview-days">60 Hari</strong>, Anda perlu menyisihkan uang sebesar:
+                        <span class="font-semibold">Hasil Kalkulasi Estimasi:</span> Untuk mencapai target dalam <strong
+                            id="goal-preview-days">60 Hari</strong>, Anda perlu menyisihkan uang sebesar:
                     </div>
                     <div id="goal-preview-daily" class="text-lg md:text-xl font-black text-emerald-700">
                         Rp 41.667 / hari
@@ -306,14 +410,19 @@
                 <!-- 1. Simulator Anggaran Interaktif -->
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                     <div>
-                        <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-blue-100 text-blue-800">Laboratorium Simulasi</span>
+                        <span
+                            class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-blue-100 text-blue-800">Laboratorium
+                            Simulasi</span>
                         <h3 class="font-bold text-slate-800 text-lg mt-2">Simulator Interaktif Metode 50/30/20</h3>
-                        <p class="text-xs text-slate-500">Geser slider di bawah untuk mempraktikkan pembagian uang bulanan Anda secara langsung.</p>
+                        <p class="text-xs text-slate-500">Geser slider di bawah untuk mempraktikkan pembagian uang
+                            bulanan Anda secara langsung.</p>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Masukkan Simulasi Pemasukan Bulanan (Rp)</label>
-                        <input type="number" id="sim-income" value="4000000" oninput="updateInteractiveSimulator()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Masukkan Simulasi Pemasukan
+                            Bulanan (Rp)</label>
+                        <input type="number" id="sim-income" value="4000000" oninput="updateInteractiveSimulator()"
+                            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
                     </div>
 
                     <div class="space-y-3">
@@ -322,7 +431,8 @@
                                 <span>Kebutuhan Pokok (Ideal: 50%)</span>
                                 <span id="sim-label-needs" class="text-blue-600">50%</span>
                             </div>
-                            <input type="range" id="sim-slider-needs" min="10" max="80" value="50" oninput="updateInteractiveSimulator()" class="w-full">
+                            <input type="range" id="sim-slider-needs" min="10" max="80" value="50"
+                                oninput="updateInteractiveSimulator()" class="w-full">
                             <p id="sim-val-needs" class="text-xs font-bold text-slate-700">Rp 2.000.000</p>
                         </div>
 
@@ -331,42 +441,57 @@
                                 <span>Keinginan & Gaya Hidup (Ideal: 30%)</span>
                                 <span id="sim-label-wants" class="text-amber-600">30%</span>
                             </div>
-                            <input type="range" id="sim-slider-wants" min="0" max="70" value="30" oninput="updateInteractiveSimulator()" class="w-full">
+                            <input type="range" id="sim-slider-wants" min="0" max="70" value="30"
+                                oninput="updateInteractiveSimulator()" class="w-full">
                             <p id="sim-val-wants" class="text-xs font-bold text-slate-700">Rp 1.200.000</p>
                         </div>
 
-                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
+                        <div
+                            class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
                             <div>
-                                <span class="text-xs font-semibold text-slate-600 block">Otomatis Porsi Tabungan (Ideal: 20%)</span>
+                                <span class="text-xs font-semibold text-slate-600 block">Otomatis Porsi Tabungan (Ideal:
+                                    20%)</span>
                                 <strong id="sim-label-savings" class="text-emerald-600 text-sm">20%</strong>
                             </div>
-                            <strong id="sim-val-savings" class="text-base font-extrabold text-emerald-600">Rp 800.000</strong>
+                            <strong id="sim-val-savings" class="text-base font-extrabold text-emerald-600">Rp
+                                800.000</strong>
                         </div>
                     </div>
 
                     <div id="sim-feedback"></div>
+                    <button type="button" onclick="saveInteractiveSimulator()"
+                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">
+                        Simpan Simulasi ke Akun
+                    </button>
                 </div>
 
                 <!-- 2. Studi Kasus Keputusan Finansial Interaktif -->
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                     <div>
-                        <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-amber-100 text-amber-800">Studi Kasus Nyata</span>
+                        <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-amber-100 text-amber-800">Studi
+                            Kasus Nyata</span>
                         <h3 class="font-bold text-slate-800 text-lg mt-2">Simulasi Pengambilan Keputusan Uang</h3>
-                        <p class="text-xs text-slate-500">Pilih tindakan yang akan Anda ambil dan lihat dampaknya terhadap ketahanan finansial Anda.</p>
+                        <p class="text-xs text-slate-500">Pilih tindakan yang akan Anda ambil dan lihat dampaknya
+                            terhadap ketahanan finansial Anda.</p>
                     </div>
 
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 space-y-2">
-                        <p><strong>Skenario:</strong> Hari ini Anda memiliki sisa uang Rp 600.000 untuk bertahan hidup 2 minggu ke depan. Tiba-tiba toko <em>online</em> favorit Anda menggelar <em>Flash Sale</em> sepatu impian seharga Rp 450.000 (diskon 50%). Apa yang Anda lakukan?</p>
+                        <p><strong>Skenario:</strong> Hari ini Anda memiliki sisa uang Rp 600.000 untuk bertahan hidup 2
+                            minggu ke depan. Tiba-tiba toko <em>online</em> favorit Anda menggelar <em>Flash Sale</em>
+                            sepatu impian seharga Rp 450.000 (diskon 50%). Apa yang Anda lakukan?</p>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <button onclick="chooseCaseStudy('A')" class="p-3.5 rounded-xl border-2 border-slate-200 hover:border-red-400 text-left transition">
+                        <button onclick="chooseCaseStudy('A')"
+                            class="p-3.5 rounded-xl border-2 border-slate-200 hover:border-red-400 text-left transition">
                             <span class="text-xs font-bold text-red-600 uppercase">Pilihan A</span>
                             <p class="text-sm font-semibold text-slate-800 mt-1">Beli Sekarang Mumpung Diskon Besar</p>
                         </button>
-                        <button onclick="chooseCaseStudy('B')" class="p-3.5 rounded-xl border-2 border-slate-200 hover:border-emerald-500 text-left transition">
+                        <button onclick="chooseCaseStudy('B')"
+                            class="p-3.5 rounded-xl border-2 border-slate-200 hover:border-emerald-500 text-left transition">
                             <span class="text-xs font-bold text-emerald-600 uppercase">Pilihan B</span>
-                            <p class="text-sm font-semibold text-slate-800 mt-1">Masukkan ke Kalkulator Target Barang & Tunda</p>
+                            <p class="text-sm font-semibold text-slate-800 mt-1">Masukkan ke Kalkulator Target Barang &
+                                Tunda</p>
                         </button>
                     </div>
 
@@ -378,10 +503,13 @@
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-emerald-100 text-emerald-800">Evaluasi Pemahaman</span>
+                        <span
+                            class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-emerald-100 text-emerald-800">Evaluasi
+                            Pemahaman</span>
                         <h3 class="font-bold text-slate-800 text-lg mt-2">Kuis Interaktif Literasi Keuangan</h3>
                     </div>
-                    <span id="quiz-score-badge" class="px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold">
+                    <span id="quiz-score-badge"
+                        class="px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold">
                         Skor Kuis: Belum Dijawab
                     </span>
                 </div>
@@ -393,83 +521,176 @@
 
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-4 mt-8">
-        <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-between items-center text-xs text-slate-500 gap-2">
-            <span><strong>Financial Management Web</strong> — Tahap 1 (Prototipe Interaktif siap XAMPP)</span>
-            <span>Arsitektur DataService siap dihubungkan ke MySQL phpMyAdmin (Tahap 2)</span>
+        <div
+            class="max-w-7xl mx-auto px-4 lg:px-6 flex flex-wrap justify-between items-center text-xs text-slate-500 gap-2">
+            <span><strong class="text-slate-700">Financial Management</strong> — Platform Pengelolaan dan Edukasi
+                Keuangan Personal.</span>
+            <span class="text-slate-400">Arus Kas &bull; Metode 50/30/20 &bull; Target Tabungan &amp; Literasi
+                Finansial</span>
         </div>
     </footer>
 
     <script src="js/dataService.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/auth-ui.js"></script>
 
-    <!-- MODAL LOGIN / REGISTER TERINTEGRASI (Memudahkan tes langsung di dalam halaman atau via login.html) -->
-    <div id="auth-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl border border-slate-200 relative">
-            <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">&times;</button>
-            
-            <div class="flex items-center gap-2.5 mb-4">
-                <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center text-sm">FM</div>
-                <div>
-                    <h3 class="font-bold text-slate-900 text-base">Autentikasi Pengguna (Tabel `users`)</h3>
-                    <p class="text-xs text-slate-500">Masuk atau daftar akun baru sesuai struktur ERD</p>
-                </div>
-            </div>
-
-            <div class="flex bg-slate-100 p-1 rounded-xl mb-4">
-                <button id="modal-tab-login" onclick="switchModalAuthTab('login')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-slate-900 text-white">Masuk (Login)</button>
-                <button id="modal-tab-register" onclick="switchModalAuthTab('register')" class="flex-1 py-2 text-xs font-bold rounded-lg text-slate-600">Daftar (Register)</button>
-            </div>
-
-            <div id="modal-auth-alert" class="hidden mb-3 p-3 rounded-xl text-xs font-semibold"></div>
-
-            <!-- Form Login Modal -->
-            <form id="modal-form-login" onsubmit="submitModalLogin(event)" class="space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Email</label>
-                    <input type="email" id="modal-login-email" value="mahasiswa@financial.local" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
-                    <input type="password" id="modal-login-password" value="mahasiswa123" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                </div>
-                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-sm transition">
-                    Masuk Sekarang
-                </button>
-            </form>
-
-            <!-- Form Register Modal -->
-            <form id="modal-form-register" onsubmit="submitModalRegister(event)" class="hidden space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap (`nama`)</label>
-                    <input type="text" id="modal-reg-nama" placeholder="Nama Mahasiswa / Pengguna" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Email (`email`)</label>
-                    <input type="email" id="modal-reg-email" placeholder="nama@email.com" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
-                        <input type="password" id="modal-reg-password" minlength="6" placeholder="Min. 6 karakter" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+    <!-- MODAL LOGIN / REGISTER TERINTEGRASI -->
+    <div id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title"
+        class="auth-modal-backdrop fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div id="auth-modal-dialog"
+            class="auth-modal-panel bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 relative">
+            <!-- Modal Header (Navy & Emerald) -->
+            <div class="auth-brand-panel px-6 py-5 text-white flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-white font-extrabold flex items-center justify-center text-sm shadow-sm shadow-emerald-500/30 ring-1 ring-emerald-300/30 shrink-0">
+                        FM
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Role (`role`)</label>
-                        <select id="modal-reg-role" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-sm">
-                            <option value="user">user</option>
-                            <option value="admin">admin</option>
-                        </select>
+                        <h3 id="auth-modal-title" class="font-bold text-white text-base leading-tight">Akun Pengguna
+                        </h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Masuk atau daftar akun untuk mengelola keuangan</p>
                     </div>
                 </div>
-                <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm transition">
-                    Daftar & Gunakan Akun
+                <button type="button" onclick="closeAuthModal()" aria-label="Tutup jendela akun"
+                    class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white flex items-center justify-center transition shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
                 </button>
-            </form>
+            </div>
 
-            <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
-                <span>Halaman penuh: <a href="login.html" class="text-blue-600 font-semibold hover:underline">Buka login.html</a></span>
-                <button onclick="closeAuthModal()" class="text-slate-500 hover:text-slate-800">Tutup</button>
+            <!-- Modal Body -->
+            <div class="p-6">
+                <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/80 mb-4">
+                    <button id="modal-tab-login" type="button" onclick="switchModalAuthTab('login')"
+                        class="flex-1 py-2 text-xs font-bold rounded-lg bg-slate-900 text-white transition">Masuk</button>
+                    <button id="modal-tab-register" type="button" onclick="switchModalAuthTab('register')"
+                        class="flex-1 py-2 text-xs font-bold rounded-lg text-slate-600 transition">Daftar Akun</button>
+                </div>
+
+                <div id="modal-auth-alert" role="alert" class="hidden mb-3 p-3 rounded-xl text-xs font-semibold"></div>
+
+                <!-- Form Login Modal -->
+                <form id="modal-form-login" onsubmit="submitModalLogin(event)" class="space-y-3.5">
+                    <div>
+                        <label for="modal-login-email" class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat
+                            Email</label>
+                        <input type="email" id="modal-login-email"
+                            placeholder="nama@email.com" autocomplete="email" required
+                            class="w-full border border-slate-300 bg-white rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400">
+                    </div>
+                    <div>
+                        <label for="modal-login-password" class="block text-xs font-semibold text-slate-700 mb-1.5">Kata
+                            Sandi</label>
+                        <div class="relative">
+                            <input type="password" id="modal-login-password" data-password-field="true"
+                                placeholder="Masukkan kata sandi" autocomplete="current-password"
+                                required
+                                class="w-full border border-slate-300 bg-white rounded-xl pl-3.5 pr-10 py-2.5 text-sm text-slate-900 placeholder:text-slate-400">
+                            <button type="button" data-password-toggle aria-pressed="false"
+                                aria-label="Tampilkan kata sandi"
+                                onclick="togglePasswordVisibility('modal-login-password', this)"
+                                class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-700 transition">
+                                <svg class="w-4 h-4 icon-eye-open" xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                        d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                <svg class="w-4 h-4 icon-eye-closed hidden" xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                        d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+                                    <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+                                    <path
+                                        d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+                                    <path d="m2 2 20 20" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="auth-submit-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm shadow-emerald-600/20">
+                        Masuk Sekarang
+                    </button>
+                </form>
+
+                <!-- Form Register Modal -->
+                <form id="modal-form-register" onsubmit="submitModalRegister(event)" class="hidden space-y-3.5">
+                    <div>
+                        <label for="modal-reg-nama" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama
+                            Lengkap</label>
+                        <input type="text" id="modal-reg-nama" placeholder="Masukkan nama lengkap" autocomplete="name"
+                            required
+                            class="w-full border border-slate-300 bg-white rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400">
+                    </div>
+                    <div>
+                        <label for="modal-reg-email" class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat
+                            Email</label>
+                        <input type="email" id="modal-reg-email" placeholder="nama@email.com" autocomplete="email"
+                            required
+                            class="w-full border border-slate-300 bg-white rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="modal-reg-password"
+                                class="block text-xs font-semibold text-slate-700 mb-1.5">Kata Sandi</label>
+                            <div class="relative">
+                                <input type="password" id="modal-reg-password" data-password-field="true" minlength="8"
+                                    placeholder="Min. 8 karakter" autocomplete="new-password" required
+                                    class="w-full border border-slate-300 bg-white rounded-xl pl-3.5 pr-9 py-2.5 text-sm text-slate-900 placeholder:text-slate-400">
+                                <button type="button" data-password-toggle aria-pressed="false"
+                                    aria-label="Tampilkan kata sandi"
+                                    onclick="togglePasswordVisibility('modal-reg-password', this)"
+                                    class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-400 hover:text-slate-700 transition">
+                                    <svg class="w-4 h-4 icon-eye-open" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path
+                                            d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                    <svg class="w-4 h-4 icon-eye-closed hidden" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path
+                                            d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+                                        <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+                                        <path
+                                            d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+                                        <path d="m2 2 20 20" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-span-2 rounded-xl bg-emerald-50 border border-emerald-100 px-3 py-2.5">
+                            <p class="text-xs font-semibold text-emerald-800">Akun Pengguna</p>
+                            <p class="text-[11px] text-emerald-700 mt-0.5">Setiap akun memiliki akses pribadi. Tidak ada pilihan administrator.</p>
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="auth-submit-btn w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm">
+                        Daftar &amp; Gunakan Akun
+                    </button>
+                </form>
+
+                <div
+                    class="mt-4 pt-3.5 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
+                    <a href="login.html"
+                        class="text-emerald-700 font-semibold hover:text-emerald-800 hover:underline">Buka halaman penuh
+                        &rarr;</a>
+                    <button type="button" onclick="closeAuthModal()"
+                        class="font-medium text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 transition">Tutup</button>
+                </div>
             </div>
         </div>
     </div>
 </body>
+
 </html>

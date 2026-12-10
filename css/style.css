@@ -1,21 +1,268 @@
-/* Custom Styles for Financial Management Web */
-body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #F8FAFC;
-    color: #0F172A;
+/* Custom Design System & Utilities for Financial Management Web */
+:root {
+    --fm-emerald: #10B981;
+    --fm-emerald-dark: #059669;
+    --fm-red: #EF4444;
+    --fm-blue: #3B82F6;
+    --fm-amber: #F59E0B;
+    --fm-slate-900: #0F172A;
+    --fm-slate-800: #1E293B;
+    --fm-slate-600: #475569;
+    --fm-slate-200: #E2E8F0;
+    --fm-bg: #F8FAFC;
 }
 
-.tab-btn.active {
-    background-color: #1E293B;
+html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--fm-bg);
+    color: var(--fm-slate-900);
+}
+
+/* Tabular numerals for aligned financial amounts */
+.tabular-nums,
+#card-balance,
+#card-income,
+#card-expense,
+#card-savings,
+#report-summary-in,
+#report-summary-out,
+#report-summary-net,
+#goal-preview-daily,
+#sim-val-needs,
+#sim-val-wants,
+#sim-val-savings,
+#tx-table-body,
+#goals-container {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Header Navigation Tabs (Higher specificity to prevent Tailwind CDN override) */
+header nav .tab-btn {
+    color: #CBD5E1;
+    background-color: transparent;
+    transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+header nav .tab-btn:hover {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+header nav .tab-btn.active,
+header nav .tab-btn.active:hover {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+}
+
+header nav .tab-btn.active svg {
+    color: var(--fm-emerald-dark);
+}
+
+/* Period Filter Buttons (Higher specificity to prevent Tailwind CDN override) */
+.period-filter-group .period-btn {
+    color: #475569;
+    background-color: transparent;
+    transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.period-filter-group .period-btn:hover {
+    color: #0F172A;
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+.period-filter-group .period-btn.active,
+.period-filter-group .period-btn.active:hover {
+    background-color: var(--fm-blue);
     color: #FFFFFF;
     font-weight: 600;
+    box-shadow: 0 1px 3px rgba(59, 130, 246, 0.3);
 }
 
-.period-btn.active {
-    background-color: #3B82F6;
-    color: #FFFFFF;
+/* Consistent Focus Ring & Smooth Form Controls */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--fm-blue);
+    outline-offset: 2px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--fm-blue);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+    outline: none;
 }
 
 input[type="range"] {
-    accent-color: #3B82F6;
+    accent-color: var(--fm-blue);
+    cursor: pointer;
 }
+
+/* Consistent Card Elevation */
+.fm-card-hover {
+    transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.fm-card-hover:hover {
+    border-color: #CBD5E1;
+    box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.08);
+}
+
+/* Clean Scrollbar for Desktop & Laptop */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 9999px;
+    border: 2px solid #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
+
+/* ==========================================================================
+   Authentication Pages & Modal UI Enhancements (Stage 2)
+   ========================================================================== */
+
+/* Invalid Input Visual Feedback */
+input.fm-input-invalid,
+select.fm-input-invalid {
+    border-color: var(--fm-red) !important;
+    background-color: #FEF2F2;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14) !important;
+}
+
+/* Split-Screen Auth Layout Safeguards */
+.auth-split-layout {
+    overflow-x: clip;
+}
+
+.auth-split-layout > section {
+    min-width: 0;
+}
+
+/* Split-Screen Left Panel Subtle Mesh Background */
+.auth-brand-panel {
+    background:
+        radial-gradient(circle at 15% 18%, rgba(16, 185, 129, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 82%, rgba(59, 130, 246, 0.14) 0%, transparent 42%),
+        linear-gradient(145deg, #020617 0%, #0F172A 52%, #064E3B 100%);
+}
+
+/* Subtle Grid Texture Overlay for Auth Brand Panel */
+.auth-grid-pattern {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+/* Modal Backdrop & Dialog Smooth Transitions */
+#auth-modal.auth-modal-backdrop {
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+
+#auth-modal.auth-modal-backdrop.is-open {
+    opacity: 1;
+}
+
+#auth-modal.auth-modal-backdrop.is-closing {
+    opacity: 0;
+}
+
+#auth-modal .auth-modal-panel {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+}
+
+#auth-modal.is-open .auth-modal-panel {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+#auth-modal.is-closing .auth-modal-panel {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #auth-modal.auth-modal-backdrop,
+    #auth-modal .auth-modal-panel {
+        transition: none;
+    }
+}
+
+/* Auth Primary Button Hover Lift */
+.auth-submit-btn {
+    transition: background-color 160ms ease, transform 140ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.auth-submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.auth-submit-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.78;
+}
+
+/* Spinner animation for loading state */
+@keyframes fm-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.fm-spinner {
+    animation: fm-spin 0.75s linear infinite;
+}
+
+/* Mobile header: navigasi tetap satu baris dan dapat digeser, bukan terpotong. */
+.fm-nav-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, .55) transparent;
+    -webkit-overflow-scrolling: touch;
+}
+.fm-nav-scrollbar::-webkit-scrollbar { height: 4px; }
+.fm-nav-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.fm-nav-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, .55); border-radius: 999px; }
