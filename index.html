@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=4.1.1">
 </head>
 
 <body class="min-h-screen flex flex-col">
@@ -145,6 +145,8 @@
                 </div>
                 <input type="date" id="filter-date" onchange="renderAll()"
                     class="text-xs font-medium bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-slate-700 shadow-sm">
+                <span id="active-period-range"
+                    class="text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-1.5 rounded-lg border border-slate-200/80 whitespace-nowrap"></span>
             </div>
             <div class="flex items-center gap-3">
                 <button onclick="switchTab('laporan')"
@@ -157,7 +159,7 @@
     </div>
 
     <!-- Main Content Container -->
-    <main class="max-w-7xl mx-auto w-full px-4 py-6 flex-1 space-y-6">
+    <main class="max-w-7xl mx-auto w-full px-4 lg:px-6 py-6 flex-1 space-y-6">
 
         <!-- TAB 1: DASHBOARD VISUAL -->
         <section id="tab-dashboard" class="tab-section space-y-6">
@@ -166,57 +168,101 @@
 
             <!-- 4 Summary Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-                    <p class="text-xs font-semibold uppercase text-slate-400">Saldo Bersih Periode Ini</p>
-                    <h2 id="card-balance" class="text-2xl font-extrabold text-slate-900 mt-1">Rp 0</h2>
-                    <span class="text-xs text-slate-500">Selisih pemasukan & pengeluaran</span>
+                <div class="fm-card-hover bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Saldo Bersih Periode Ini</p>
+                        <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <h2 id="card-balance" class="text-2xl font-extrabold text-slate-900 mt-2 tabular-nums">Rp 0</h2>
+                    <span id="card-balance-note" class="text-xs text-slate-500 mt-1">Selisih pemasukan &amp; pengeluaran</span>
                 </div>
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-                    <p class="text-xs font-semibold uppercase text-emerald-600">Total Pemasukan</p>
-                    <h2 id="card-income" class="text-2xl font-extrabold text-emerald-600 mt-1">Rp 0</h2>
-                    <span class="text-xs text-slate-500">Uang masuk tercatat</span>
+
+                <div class="fm-card-hover bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Total Pemasukan</p>
+                        <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 19V5"/>
+                                <path d="m5 12 7-7 7 7"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <h2 id="card-income" class="text-2xl font-extrabold text-emerald-600 mt-2 tabular-nums">Rp 0</h2>
+                    <span id="card-income-note" class="text-xs text-slate-500 mt-1">Uang masuk tercatat</span>
                 </div>
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-                    <p class="text-xs font-semibold uppercase text-red-600">Total Pengeluaran</p>
-                    <h2 id="card-expense" class="text-2xl font-extrabold text-red-600 mt-1">Rp 0</h2>
-                    <span class="text-xs text-slate-500">Uang keluar & alokasi</span>
+
+                <div class="fm-card-hover bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-red-600">Total Pengeluaran</p>
+                        <span class="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 5v14"/>
+                                <path d="m19 12-7 7-7-7"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <h2 id="card-expense" class="text-2xl font-extrabold text-red-600 mt-2 tabular-nums">Rp 0</h2>
+                    <span id="card-expense-note" class="text-xs text-slate-500 mt-1">Uang keluar &amp; alokasi</span>
                 </div>
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-                    <p class="text-xs font-semibold uppercase text-blue-600">Alokasi Tabungan</p>
-                    <h2 id="card-savings" class="text-2xl font-extrabold text-blue-600 mt-1">Rp 0</h2>
-                    <span class="text-xs text-slate-500">Pos tabungan & target barang</span>
+
+                <div class="fm-card-hover bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Alokasi Tabungan</p>
+                        <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2"/>
+                                <path d="M2 9v1c0 1.1.9 2 2 2h1"/>
+                                <path d="M16 11h.01"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <h2 id="card-savings" class="text-2xl font-extrabold text-blue-600 mt-2 tabular-nums">Rp 0</h2>
+                    <span id="card-savings-note" class="text-xs text-slate-500 mt-1">Pos tabungan &amp; target barang</span>
                 </div>
             </div>
 
             <!-- Visual Diagrams: Cashflow & 50/30/20 Rule -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <div class="flex items-center justify-between mb-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col">
+                    <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
                         <div>
                             <h3 class="font-bold text-slate-800">Diagram Arus Kas (Pemasukan vs Pengeluaran)</h3>
-                            <p class="text-xs text-slate-500">Berubah otomatis mengikuti filter Harian, Mingguan, atau
-                                Bulanan</p>
+                            <p id="cashflow-chart-subtitle" class="text-xs text-slate-500 mt-0.5">Perkembangan pemasukan dan pengeluaran sesuai periode aktif</p>
+                        </div>
+                        <span id="cashflow-chart-mode" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200/80 whitespace-nowrap">
+                            Bulanan
+                        </span>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="cashflowChart"></canvas>
+                        <div id="cashflow-empty-state" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-slate-50/90 rounded-xl border border-dashed border-slate-200">
+                            <p class="text-sm font-semibold text-slate-700">Belum ada transaksi pada periode ini</p>
+                            <p class="text-xs text-slate-500 mt-1 max-w-xs">Grafik perkembangan arus kas akan muncul otomatis setelah ada transaksi tercatat pada tanggal atau periode yang dipilih.</p>
                         </div>
                     </div>
-                    <canvas id="cashflowChart" height="220"></canvas>
                 </div>
 
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <div class="mb-4">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between gap-4">
+                    <div>
                         <h3 class="font-bold text-slate-800">Diagram Alokasi Metode 50/30/20</h3>
-                        <p class="text-xs text-slate-500">Perbandingan proporsi pengeluaran aktual terhadap aturan ideal
-                            50/30/20</p>
+                        <p id="rule-chart-subtitle" class="text-xs text-slate-500 mt-0.5">Proporsi aktual Kebutuhan, Keinginan, dan Tabungan terhadap pemasukan periode ini</p>
                     </div>
-                    <div class="max-w-xs mx-auto">
-                        <canvas id="ruleChart" height="200"></canvas>
+                    <div class="relative h-64 w-full max-w-sm mx-auto flex items-center justify-center overflow-hidden">
+                        <canvas id="ruleChart"></canvas>
+                        <div id="rule-empty-state" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-slate-50/90 rounded-xl border border-dashed border-slate-200">
+                            <p class="text-sm font-semibold text-slate-700">Belum ada data alokasi 50/30/20</p>
+                            <p class="text-xs text-slate-500 mt-1">Belum ada transaksi kategori kebutuhan, keinginan, atau tabungan pada periode yang dipilih.</p>
+                        </div>
                     </div>
-                    <div class="grid grid-cols-3 gap-2 mt-4 text-center text-xs">
-                        <div class="p-2 rounded-lg bg-blue-50 text-blue-800 font-semibold" id="badge-needs">50% Ideal
-                        </div>
-                        <div class="p-2 rounded-lg bg-amber-50 text-amber-800 font-semibold" id="badge-wants">30% Ideal
-                        </div>
-                        <div class="p-2 rounded-lg bg-emerald-50 text-emerald-800 font-semibold" id="badge-savings">20%
-                            Ideal</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-center text-xs">
+                        <div class="min-w-0 p-2.5 rounded-xl bg-blue-50 border border-blue-100 text-blue-800 font-semibold leading-snug" id="badge-needs">0% vs 50% Ideal</div>
+                        <div class="min-w-0 p-2.5 rounded-xl bg-amber-50 border border-amber-100 text-amber-800 font-semibold leading-snug" id="badge-wants">0% vs 30% Ideal</div>
+                        <div class="min-w-0 p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-800 font-semibold leading-snug" id="badge-savings">0% vs 20% Ideal</div>
                     </div>
                 </div>
             </div>
@@ -224,48 +270,48 @@
 
         <!-- TAB 2: PENCATATAN, RIWAYAT & LAPORAN MULTI-PERIODE -->
         <section id="tab-laporan" class="tab-section hidden space-y-6">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
                 <!-- Form Input Transaksi -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 h-fit">
+                <div class="lg:sticky lg:top-24 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 h-fit">
                     <h3 class="font-bold text-slate-800 text-lg mb-1">Catat Transaksi Keuangan</h3>
-                    <p class="text-xs text-slate-500 mb-4">Masukkan uang masuk atau uang keluar beserta kategori
-                        50/30/20-nya.</p>
+                    <p class="text-xs text-slate-500 mb-4">Masukkan uang masuk atau uang keluar beserta kategori 50/30/20-nya.</p>
 
                     <form id="tx-form" onsubmit="handleTransactionSubmit(event)" class="space-y-3.5">
                         <input type="hidden" id="tx-id">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Transaksi</label>
+                            <label for="tx-date" class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Transaksi</label>
                             <input type="date" id="tx-date" required
                                 class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan / Nama
-                                Transaksi</label>
+                            <label for="tx-title" class="block text-xs font-semibold text-slate-600 mb-1">Keterangan / Nama Transaksi</label>
                             <input type="text" id="tx-title" placeholder="Contoh: Beli Buku / Uang Saku" required
                                 class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Arus Kas</label>
-                                <select id="tx-type"
-                                    class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                                <label for="tx-type" class="block text-xs font-semibold text-slate-600 mb-1">Jenis Arus Kas</label>
+                                <select id="tx-type" onchange="syncTransactionCategoryState()"
+                                    class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
                                     <option value="income">Pemasukan (+)</option>
                                     <option value="expense" selected>Pengeluaran (-)</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Pos Metode
-                                    50/30/20</label>
+                                <label for="tx-category" class="block text-xs font-semibold text-slate-600 mb-1">Pos Metode 50/30/20</label>
                                 <select id="tx-category"
-                                    class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                                    class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed">
                                     <option value="needs">Kebutuhan (50%)</option>
                                     <option value="wants">Keinginan (30%)</option>
                                     <option value="savings">Tabungan (20%)</option>
                                 </select>
                             </div>
                         </div>
+                        <p id="tx-category-hint" class="hidden text-[11px] text-slate-500 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/80">
+                            Pemasukan tidak memakai pos pengeluaran 50/30/20.
+                        </p>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nominal Uang (Rp)</label>
+                            <label for="tx-amount" class="block text-xs font-semibold text-slate-600 mb-1">Nominal Uang (Rp)</label>
                             <input type="number" id="tx-amount" min="1" placeholder="Contoh: 150000" required
                                 class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                         </div>
@@ -275,7 +321,7 @@
                                 + Simpan Transaksi
                             </button>
                             <button type="button" onclick="resetTransactionForm()"
-                                class="px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-semibold">
+                                class="px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-semibold transition">
                                 Batal
                             </button>
                         </div>
@@ -286,16 +332,15 @@
                 <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <h3 class="font-bold text-slate-800 text-lg">Laporan & Riwayat Transaksi</h3>
-                            <p class="text-xs text-slate-500">Menampilkan rincian uang masuk dan keluar sesuai periode
-                                aktif</p>
+                            <h3 class="font-bold text-slate-800 text-lg">Laporan &amp; Riwayat Transaksi</h3>
+                            <p id="report-period-subtitle" class="text-xs text-slate-500">Menampilkan rincian uang masuk dan keluar sesuai periode aktif</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <input type="text" id="search-tx" oninput="renderTransactionsTable()"
                                 placeholder="Cari riwayat..."
                                 class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs">
                             <select id="filter-type" onchange="renderTransactionsTable()"
-                                class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs">
+                                class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs bg-white">
                                 <option value="all">Semua Jenis</option>
                                 <option value="income">Hanya Pemasukan</option>
                                 <option value="expense">Hanya Pengeluaran</option>
@@ -304,19 +349,43 @@
                     </div>
 
                     <!-- Ringkasan Laporan Periode -->
-                    <div
-                        class="grid grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center">
                         <div>
                             <span class="text-xs text-slate-500 block">Total Masuk</span>
-                            <strong id="report-summary-in" class="text-sm md:text-base text-emerald-600">Rp 0</strong>
+                            <strong id="report-summary-in" class="text-sm md:text-base text-emerald-600 tabular-nums">Rp 0</strong>
                         </div>
                         <div>
                             <span class="text-xs text-slate-500 block">Total Keluar</span>
-                            <strong id="report-summary-out" class="text-sm md:text-base text-red-600">Rp 0</strong>
+                            <strong id="report-summary-out" class="text-sm md:text-base text-red-600 tabular-nums">Rp 0</strong>
                         </div>
                         <div>
                             <span class="text-xs text-slate-500 block">Selisih Bersih</span>
-                            <strong id="report-summary-net" class="text-sm md:text-base text-slate-900">Rp 0</strong>
+                            <strong id="report-summary-net" class="text-sm md:text-base text-slate-900 tabular-nums">Rp 0</strong>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Distribusi Pos 50/30/20 Periode Aktif -->
+                    <div id="report-category-breakdown" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3 rounded-xl border border-blue-100 bg-blue-50/50">
+                            <div class="flex items-center justify-between text-blue-900 font-semibold">
+                                <span>Kebutuhan (50%)</span>
+                                <span id="report-pct-needs" class="tabular-nums">0%</span>
+                            </div>
+                            <p id="report-amt-needs" class="text-sm font-bold text-blue-700 mt-1 tabular-nums">Rp 0</p>
+                        </div>
+                        <div class="p-3 rounded-xl border border-amber-100 bg-amber-50/50">
+                            <div class="flex items-center justify-between text-amber-900 font-semibold">
+                                <span>Keinginan (30%)</span>
+                                <span id="report-pct-wants" class="tabular-nums">0%</span>
+                            </div>
+                            <p id="report-amt-wants" class="text-sm font-bold text-amber-700 mt-1 tabular-nums">Rp 0</p>
+                        </div>
+                        <div class="p-3 rounded-xl border border-emerald-100 bg-emerald-50/50">
+                            <div class="flex items-center justify-between text-emerald-900 font-semibold">
+                                <span>Tabungan (20%)</span>
+                                <span id="report-pct-savings" class="tabular-nums">0%</span>
+                            </div>
+                            <p id="report-amt-savings" class="text-sm font-bold text-emerald-700 mt-1 tabular-nums">Rp 0</p>
                         </div>
                     </div>
 
@@ -328,7 +397,7 @@
                                     <th class="py-3 px-4">Keterangan</th>
                                     <th class="py-3 px-4">Jenis</th>
                                     <th class="py-3 px-4">Kategori 50/30/20</th>
-                                    <th class="py-3 px-4">Nominal</th>
+                                    <th class="py-3 px-4 text-right">Nominal</th>
                                     <th class="py-3 px-4 text-right">Aksi</th>
                                 </tr>
                             </thead>
@@ -530,9 +599,9 @@
         </div>
     </footer>
 
-    <script src="js/dataService.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/auth-ui.js"></script>
+    <script src="js/dataService.js?v=4.1.1"></script>
+    <script src="js/app.js?v=4.1.1"></script>
+    <script src="js/auth-ui.js?v=4.1.1"></script>
 
     <!-- MODAL LOGIN / REGISTER TERINTEGRASI -->
     <div id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title"
