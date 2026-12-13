@@ -1030,31 +1030,48 @@ function renderGoals() {
     }).join('');
 }
 
-// Skill 3: Interactive 50/30/20 Simulator, Case Study, and Quiz
+// Skill 3: Interactive 50/30/20 Simulator
 function updateInteractiveSimulator() {
-    const income = Number(document.getElementById('sim-income').value) || 0;
-    const pNeeds = Number(document.getElementById('sim-slider-needs').value);
-    const pWants = Number(document.getElementById('sim-slider-wants').value);
+    const income = Number(document.getElementById('sim-income')?.value) || 0;
+    const pNeeds = Number(document.getElementById('sim-slider-needs')?.value) || 0;
+    const pWants = Number(document.getElementById('sim-slider-wants')?.value) || 0;
     const pSavings = Math.max(0, 100 - pNeeds - pWants);
 
-    document.getElementById('sim-label-needs').textContent = `${pNeeds}%`;
-    document.getElementById('sim-label-wants').textContent = `${pWants}%`;
-    document.getElementById('sim-label-savings').textContent = `${pSavings}%`;
+    const labelNeedsEl = document.getElementById('sim-label-needs');
+    const labelWantsEl = document.getElementById('sim-label-wants');
+    const labelSavingsEl = document.getElementById('sim-label-savings');
 
-    document.getElementById('sim-val-needs').textContent = formatRupiah((income * pNeeds) / 100);
-    document.getElementById('sim-val-wants').textContent = formatRupiah((income * pWants) / 100);
-    document.getElementById('sim-val-savings').textContent = formatRupiah((income * pSavings) / 100);
+    if (labelNeedsEl) labelNeedsEl.textContent = `${pNeeds}%`;
+    if (labelWantsEl) labelWantsEl.textContent = `${pWants}%`;
+    if (labelSavingsEl) labelSavingsEl.textContent = `${pSavings}%`;
+
+    const amtNeeds = Math.round((income * pNeeds) / 100);
+    const amtWants = Math.round((income * pWants) / 100);
+    const amtSavings = Math.round((income * pSavings) / 100);
+
+    const amtNeedsEl = document.getElementById('sim-amt-needs');
+    const amtWantsEl = document.getElementById('sim-amt-wants');
+    const amtSavingsEl = document.getElementById('sim-amt-savings');
+
+    if (amtNeedsEl) amtNeedsEl.textContent = formatRupiah(amtNeeds);
+    if (amtWantsEl) amtWantsEl.textContent = formatRupiah(amtWants);
+    if (amtSavingsEl) amtSavingsEl.textContent = formatRupiah(amtSavings);
 
     const feedbackEl = document.getElementById('sim-feedback');
+    if (!feedbackEl) return;
+
     if (pNeeds + pWants > 100) {
-        feedbackEl.className = 'mt-3 p-3 rounded-xl text-xs font-medium bg-red-50 text-red-700 border border-red-200';
-        feedbackEl.textContent = 'Total Kebutuhan + Keinginan melebihi 100%! Anda tidak memiliki ruang untuk Tabungan dan berisiko berutang.';
+        feedbackEl.className = 'p-4 rounded-xl text-sm font-medium bg-red-50 text-red-800 border border-red-200';
+        feedbackEl.textContent = 'Peringatan: Persentase Kebutuhan + Keinginan melebihi 100%, sehingga porsi Tabungan ditekan menjadi 0%. Kurangi salah satu pos agar tabungan tetap aman.';
     } else if (pSavings < 20) {
-        feedbackEl.className = 'mt-3 p-3 rounded-xl text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200';
-        feedbackEl.textContent = `Porsi tabungan Anda baru ${pSavings}%. Cobalah kurangi keinginan agar tabungan mencapai minimal 20%.`;
+        feedbackEl.className = 'p-4 rounded-xl text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200';
+        feedbackEl.textContent = `Perhatian: Porsi tabungan Anda ${pSavings}% (di bawah anjuran ideal 20%). Pertimbangkan menekan pos Keinginan (${pWants}%) demi ketahanan dana darurat & target barang.`;
+    } else if (pNeeds > 50) {
+        feedbackEl.className = 'p-4 rounded-xl text-sm font-medium bg-blue-50 text-blue-800 border border-blue-200';
+        feedbackEl.textContent = `Catatan: Tabungan Anda sudah sehat (${pSavings}%), namun Kebutuhan pokok (${pNeeds}%) di atas 50%. Evaluasi tagihan rutin bulanan agar lebih efisien.`;
     } else {
-        feedbackEl.className = 'mt-3 p-3 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
-        feedbackEl.textContent = `Komposisi sangat sehat! Anda menyisihkan ${pSavings}% (${formatRupiah((income * pSavings) / 100)}) untuk masa depan & target barang.`;
+        feedbackEl.className = 'p-4 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+        feedbackEl.textContent = `Komposisi Ideal! Alokasi Anda selaras dengan prinsip 50/30/20 (Kebutuhan ${pNeeds}%, Keinginan ${pWants}%, Tabungan ${pSavings}%).`;
     }
 }
 
@@ -1192,19 +1209,35 @@ async function calculateTotalQuizScore() {
 // Authentication UI & Session Handlers (Tabel `users` ERD)
 function renderUserProfileHeader() {
     const user = DataService.getCurrentUser();
-    const nameEl = document.getElementById('nav-user-name');
-    const emailEl = document.getElementById('nav-user-email');
-    const roleEl = document.getElementById('nav-user-role');
-    if (!nameEl) return;
+    const badgeEl = document.getElementById('header-user-badge');
+    const nameEl = document.getElementById('header-user-name');
+    const emailEl = document.getElementById('header-user-email');
+    const roleEl = document.getElementById('header-user-role');
+    const authBtn = document.getElementById('header-auth-btn');
+    const logoutBtn = document.getElementById('header-logout-btn');
 
     if (user) {
-        nameEl.textContent = user.nama;
-        emailEl.textContent = user.email;
-        roleEl.textContent = 'USER';
+        if (badgeEl) badgeEl.textContent = (user.nama || 'U').charAt(0).toUpperCase();
+        if (nameEl) nameEl.textContent = user.nama || 'Pengguna';
+        if (emailEl) emailEl.textContent = user.email || '';
+        if (roleEl) {
+            roleEl.textContent = (user.role || 'user').toUpperCase();
+            roleEl.className = user.role === 'admin'
+                ? 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 uppercase'
+                : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 uppercase';
+        }
+        if (authBtn) authBtn.textContent = 'Akun';
+        if (logoutBtn) logoutBtn.classList.remove('hidden');
     } else {
-        nameEl.textContent = 'Tamu (Belum Login)';
-        emailEl.textContent = 'Klik Akun untuk Masuk';
-        roleEl.textContent = 'guest';
+        if (badgeEl) badgeEl.textContent = '?';
+        if (nameEl) nameEl.textContent = 'Tamu (Belum Masuk)';
+        if (emailEl) emailEl.textContent = 'Masuk untuk menyimpan data ke database';
+        if (roleEl) {
+            roleEl.textContent = 'GUEST';
+            roleEl.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 uppercase';
+        }
+        if (authBtn) authBtn.textContent = 'Masuk / Daftar';
+        if (logoutBtn) logoutBtn.classList.add('hidden');
     }
 }
 
@@ -1305,9 +1338,14 @@ async function submitModalRegister(e) {
 }
 
 async function handleLogoutClick(e) {
-    e.preventDefault();
-    await DataService.logout();
-    window.location.href = 'login.html';
+    if (e) e.preventDefault();
+    try {
+        await DataService.logout();
+        renderUserProfileHeader();
+        renderAll();
+    } catch (error) {
+        alert(error.message);
+    }
 }
 
 function renderAll() {
