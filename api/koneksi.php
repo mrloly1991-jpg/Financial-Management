@@ -9,10 +9,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-$host = 'localhost';
-$db   = 'db_financial_management';
-$user = 'root';
-$pass = ''; // Sesuaikan jika MySQL XAMPP menggunakan password.
+$host = 'sql210.infinityfree.com';
+$db   = $db = 'if0_43711761_db_financialmanagement';
+$user = 'if0_43711761';
+$pass = 'ZakyHasibuan'; // Sesuaikan jika MySQL XAMPP menggunakan password.
 
 try {
     $pdo = new PDO("mysql:host={$host};dbname={$db};charset=utf8mb4", $user, $pass, [

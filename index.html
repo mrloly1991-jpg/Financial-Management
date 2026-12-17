@@ -99,21 +99,20 @@
                 </div>
                 <div class="min-w-0 max-w-[165px]">
                     <div class="flex items-center gap-1.5">
-                        <span id="nav-user-name" class="text-xs font-semibold text-white truncate">Mahasiswa PTK
-                            2025</span>
-                        <span id="nav-user-role"
+                        <span id="header-user-name" class="text-xs font-semibold text-white truncate">Memuat...</span>
+                        <span id="header-user-role"
                             class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">user</span>
                     </div>
-                    <p id="nav-user-email" class="text-[11px] text-slate-400 truncate leading-tight">
+                    <p id="header-user-email" class="text-[11px] text-slate-400 truncate leading-tight">
                         Belum masuk</p>
                 </div>
                 <div class="flex items-center gap-1.5 border-l border-slate-700/80 pl-2.5 shrink-0">
-                    <button onclick="openAuthModal()"
+                    <button id="header-auth-btn" onclick="openAuthModal()"
                         class="text-xs bg-slate-700/90 hover:bg-blue-600 text-slate-100 hover:text-white font-medium px-2.5 py-1.5 rounded-lg transition whitespace-nowrap"
                         title="Buka Form Login / Register">
                         Akun
                     </button>
-                    <a href="login.html" onclick="handleLogoutClick(event)"
+                    <a id="header-logout-btn" href="login.html" onclick="handleLogoutClick(event)"
                         class="text-xs bg-red-500/15 hover:bg-red-600 text-red-200 hover:text-white border border-red-500/20 hover:border-red-600 font-medium px-2.5 py-1.5 rounded-lg transition whitespace-nowrap">
                         Keluar
                     </a>
@@ -502,7 +501,7 @@
                             </div>
                             <input type="range" id="sim-slider-needs" min="10" max="80" value="50"
                                 oninput="updateInteractiveSimulator()" class="w-full">
-                            <p id="sim-val-needs" class="text-xs font-bold text-slate-700">Rp 2.000.000</p>
+                            <p id="sim-amt-needs" class="text-xs font-bold text-slate-700">Rp 2.000.000</p>
                         </div>
 
                         <div>
@@ -512,7 +511,7 @@
                             </div>
                             <input type="range" id="sim-slider-wants" min="0" max="70" value="30"
                                 oninput="updateInteractiveSimulator()" class="w-full">
-                            <p id="sim-val-wants" class="text-xs font-bold text-slate-700">Rp 1.200.000</p>
+                            <p id="sim-amt-wants" class="text-xs font-bold text-slate-700">Rp 1.200.000</p>
                         </div>
 
                         <div
@@ -522,7 +521,7 @@
                                     20%)</span>
                                 <strong id="sim-label-savings" class="text-emerald-600 text-sm">20%</strong>
                             </div>
-                            <strong id="sim-val-savings" class="text-base font-extrabold text-emerald-600">Rp
+                            <strong id="sim-amt-savings" class="text-base font-extrabold text-emerald-600">Rp
                                 800.000</strong>
                         </div>
                     </div>

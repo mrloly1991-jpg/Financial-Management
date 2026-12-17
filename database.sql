@@ -6,11 +6,6 @@
 -- Cara Pakai instalasi baru: Buka http://localhost/phpmyadmin -> Import file database.sql ini
 -- ============================================================================
 
-CREATE DATABASE IF NOT EXISTS `db_financial_management`
-  DEFAULT CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE `db_financial_management`;
 
 SET FOREIGN_KEY_CHECKS = 0;
 
